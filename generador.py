@@ -23,12 +23,27 @@ def leer_csv(ruta):
     return datos
 
 def buscar(datos, posibles_claves):
-    claves_norm = {k.lower().strip(): v for k, v in datos.items()}
+    claves_norm = {
+        k.lower().strip(): v
+        for k, v in datos.items()
+    }
 
+    # Primero: coincidencia exacta
     for clave in posibles_claves:
         clave_norm = clave.lower().strip()
+
+        if clave_norm in claves_norm:
+            valor = claves_norm[clave_norm]
+
+            if valor and valor.strip():
+                return valor.strip()
+
+    # Segundo: búsqueda parcial solo como respaldo
+    for clave in posibles_claves:
+        clave_norm = clave.lower().strip()
+
         for k, v in claves_norm.items():
-            if clave_norm in k and v.strip():
+            if clave_norm in k and v and v.strip():
                 return v.strip()
 
     return "N/A"
