@@ -523,9 +523,25 @@ if(!el)return;
 if(label)el.innerHTML=label;
 
 if(useful(url)){
-el.href=url;
+
+let cleanUrl=String(url).trim();
+
+// Si viene sin protocolo, añadimos https://
+if(
+!/^https?:\/\//i.test(cleanUrl) &&
+(
+cleanUrl.startsWith("youtube.com") ||
+cleanUrl.startsWith("www.youtube.com") ||
+cleanUrl.startsWith("youtu.be")
+)
+){
+cleanUrl="https://"+cleanUrl;
+}
+
+el.href=cleanUrl;
 el.classList.remove("hidden");
 el.style.display="";
+
 }else{
 el.classList.add("hidden");
 }
