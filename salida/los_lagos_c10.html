@@ -310,6 +310,7 @@ padding-right:0;
 <section id="keys" class="card">
 <h2 id="keysTitle"></h2>
 <p id="keysText"></p>
+<div class="code" id="code"></div>
 
 </section>
 
@@ -351,6 +352,7 @@ target="_blank" rel="noopener noreferrer"></a>
 <script>
 
 const data = {
+code:"1035",
 name:"Los Lagos C10",
 address:"Avenida de los Lagos 45, Edificio Cotillo Mar, vivienda C10, 35650 El Cotillo",
 maps:"https://www.google.es/maps/place/Edificio+Cotillo+Mar/@28.689002,-14.0106558,18z/data=!3m1!5s0xc464ca97e6d3ae9:0x208ac55c3583da9f!4m6!3m5!1s0xc464ca97dbf7bc7:0xa7587dd4b2e0d4ef!8m2!3d28.6892578!4d-14.0105923!16s%2Fg%2F11bwmhb33g",
@@ -379,7 +381,7 @@ keysBtn:"🔑 Llaves",
 addr:"📍 Dirección exacta",
 route:"Dirección en Google Maps",
 keys:"🔑 Recogida de llaves",
-keyText:"Por seguridad, el código de la cajita se envía por privado con tu reserva.",
+keyText:"Usa este código para abrir la caja de llaves:",
 arrival:"🚗 Cómo llegar",
 taxi:"Taxi",
 transfer:"📞 Reservar transfer",
@@ -409,7 +411,7 @@ keysBtn:"🔑 Keys",
 addr:"📍 Exact address",
 route:"Address in Google Maps",
 keys:"🔑 Key collection",
-keyText:"For security, the key box code is sent privately with your booking.",
+keyText:"Use this code to open the key box:",
 arrival:"🚗 How to arrive",
 taxi:"Taxi",
 transfer:"📞 Airport transfer",
@@ -439,7 +441,7 @@ keysBtn:"🔑 Schlüssel",
 addr:"📍 Genaue Adresse",
 route:"Adresse in Google Maps",
 keys:"🔑 Schlüsselübergabe",
-keyText:"Der Code für die Schlüsselbox wird Ihnen zu Ihrer Buchung privat mitgeteilt.",
+keyText:"Verwenden Sie diesen Code für die Schlüsselbox:",
 arrival:"🚗 Anreise",
 taxi:"Taxi",
 transfer:"📞 Flughafentransfer",
@@ -469,7 +471,7 @@ keysBtn:"🔑 Chiavi",
 addr:"📍 Indirizzo esatto",
 route:"Link Google Maps",
 keys:"🔑 Ritiro chiavi",
-keyText:"Per sicurezza, il codice della cassetta viene inviato in privato con la prenotazione.",
+keyText:"Usa questo codice per aprire la cassetta delle chiavi:",
 arrival:"🚗 Come arrivare",
 taxi:"Taxi",
 transfer:"📞 Transfer aeroporto",
@@ -600,6 +602,7 @@ document.getElementById("navMaps").href=route;
 
 document.getElementById("keysTitle").innerText=t.keys;
 document.getElementById("keysText").innerText=t.keyText;
+document.getElementById("code").innerText=data.code;
 
 document.getElementById("arrivalTitle").innerText=t.arrival;
 
